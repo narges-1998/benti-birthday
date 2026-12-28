@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benti's 18th Birthday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #080d1b;
+    color: white;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    radial-gradient(circle at 50% 40%, #193b78 0%, transparent 45%),
+    #080d1b;
+}
+
+.small {
+    color: #8db9ff;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 90px);
+    font-weight: 900;
+    margin: 20px 0;
+    color: #dceaff;
+    text-shadow: 0 0 35px #3679ff;
+}
+
+.hero p {
+    color: #b7c8e8;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+}
+
+.main-btn {
+    background: #2764c9;
+    color: white;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 16px;
+    box-shadow: 0 0 20px #2764c966;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.2);
+}
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #9dc3ff;
+}
+
+.subtitle {
+    color: #8798b5;
+    margin-bottom: 40px;
+}
+
+.reasons {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.reason {
+    background: #111d35;
+    border: 1px solid #253e69;
+    padding: 25px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.reason:hover {
+    background: #192d50;
+    transform: translateY(-5px);
+}
+
+.number {
+    font-size: 30px;
+    color: #70aaff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.reason p {
+    color: #d3def0;
+    font-size: 14px;
+}
+
+.letter-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #142747, #0d172b);
+    border: 1px solid #31568e;
+    border-radius: 20px;
+    line-height: 2.5;
+    color: #d8e6ff;
+}
+
+.envelope {
+    font-size: 85px;
+    cursor: pointer;
+    margin: 25px;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+#secret {
+    display: none;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #142747;
+    border-radius: 18px;
+    border: 1px solid #4d83d0;
+    line-height: 2.3;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #7185a6;
+    border-top: 1px solid #1b2b48;
+    font-size: 13px;
+}
+
+.star {
+    position: fixed;
+    color: #79aaff;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+    <div class="small">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+
+    <h1>BENTI</h1>
+
+    <p>سلام سلاااام . چطور مطوریی؟ بالاخره تولدت شدددد</p>
+
+    <button class="main-btn" onclick="startSurprise()">
+        باز کردن سورپرایز ✨
+    </button>
+
+</header>
+
+<section id="reasons">
+
+    <h2 class="section-title">18 Things About You</h2>
+
+    <p class="subtitle">
+        هجده تا چیز برای هجده سالگیت!
+    </p>
+
+    <div class="reasons" id="reasonList"></div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">A Little Letter 💌</h2>
+
+    <p class="subtitle">یه نامه کوچولو برای بنتی</p>
+
+    <div class="letter-box">
+
+        بنتی عزیز،
+
+        <br>
+
+        میدونی شاید خیلی از آشناییمون نگذشته باشه ولی من 
+        واقعا از دوستیمون خوشم اومده و خیلی حس راحتی باهات میکنم
+        اگه خیلی پرحرفی میکنم ببخشید.
+
+        <br>
+
+        امیدوارم سال جدید زندگیت پر از اتفاق‌های قشنگ،
+        موفقیت، خنده و خاطراتی باشه که هیچ‌وقت فراموش نکنی.
+
+        <br>
+
+        امیدوارم همیشه دلت خوش باشه و به چیزهایی
+        که دوست داری برسی.
+
+        <br>
+ تولدت مبارک! 💙
+
+        <br>
+
+        از طرف: [Narsis]
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">One Last Surprise...</h2>
+
+    <p class="subtitle">
+        این آخری رو فقط خودت می‌تونی باز کنی.
+    </p>
+
+    <div class="envelope" onclick="openSecret()">
+        💌
+    </div>
+
+    <p>برای باز کردن پاکت کلیک کن</p>
+
+    <div id="secret">
+        <h2>HAPPY 18TH BIRTHDAY!</h2>
+
+        امیدوارم امسال یکی از بهترین سال‌های زندگیت باشه.
+
+        <br>
+
+        راستی...
+
+        <br>
+
+        عاژقتم عژقم
+
+        <br>
+
+        With love, your friend 💙
+    </div>
+
+</section>
+
+<footer>
+    MADE WITH 💙 JUST FOR BENTI
+    <br>
+    10 ESFAND
+</footer>
+
+<script>
+
+const messages = [
+"۱. زیباییت",
+"۲. حرف زدنت",
+"۳. نقاشیت",
+"۴. شخصیت جالبت",
+"۵. انگلیسی حرف زدنت",
+"۶. سلیقه‌ات",
+"۷. مهربونیت",
+"۸. متفاوت بودنت",
+"۹. نقاشی کشیدنت",
+"۱۰. حوصله‌ات",
+"۱۱. بوجو موجو بودنت",
+"۱۲. گنیبلگمانیبلک بودنت",
+"۱۳. باحال بودنت",
+"۱۴. لحظه‌های خنده‌دارمون",
+"۱۵. اینکه خودتی",
+"۱۶. رفاقتت",
+"۱۷. وجودت",
+"۱۸. اینکه بنتی‌ای!"
+];
+
+const list = document.getElementById("reasonList");
+
+messages.forEach((message, index) => {
+    const card = document.createElement("div");
+    card.className = "reason";
+
+    card.innerHTML = `
+        <div class="number">${String(index + 1).padStart(2, '0')}</div>
+        <p>${message}</p>
+    `;
+
+    list.appendChild(card);
+});
+
+function startSurprise() {
+    document.getElementById("reasons").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    for (let i = 0; i < 30; i++) {
+        createStar();
+    }
+}
+
+function openSecret() {
+    const secret = document.getElementById("secret");
+
+    secret.style.display = "block";
+
+    for (let i = 0; i < 40; i++) {
+        createStar();
+    }
+}
+
+function createStar() {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = "-20px";
+    star.style.fontSize = (10 + Math.random() * 20) + "px";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => {
+        star.remove();
+    }, 5000);
+}
+
+</script>
+
+</body>
+</html>
